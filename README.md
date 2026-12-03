@@ -20,8 +20,12 @@ configured.
 ## Install
 
 ```console
-python -m pip install "httk-workflow-cp2k[atomistic]"
+python -m pip install "httk-workflow-cp2k[atomistic] @ git+https://github.com/httk/httk-workflow-cp2k"
 ```
+
+*httk-workflow-cp2k* is not on PyPI yet, so it is installed from its GitHub
+repository; the `httk2` metapackage has no extra for it (its only code
+extra is `httk2[vasp]`).
 
 The `atomistic` extra (*httk-atomistic*) is needed only to write inputs from
 structures.
@@ -49,9 +53,13 @@ energy=$(httk_cp2k_energy --unit ev)
 ```
 
 A complete example workflow package, `cp2k.energy`, is in
-[`workflows/cp2k-energy`](workflows/cp2k-energy); `httk plugin install` of this
-repository installs it. The API is documented in [`docs/usage.md`](docs/usage.md)
-and at [docs.httk.org/httk-workflow-cp2k](https://docs.httk.org/httk-workflow-cp2k/).
+[`workflows/cp2k-energy`](workflows/cp2k-energy); install it with
+
+```console
+httk plugin install git+https://github.com/httk/httk-workflow-cp2k
+```
+
+The API is documented in [`docs/usage.md`](docs/usage.md) and at [docs.httk.org/httk-workflow-cp2k](https://docs.httk.org/httk-workflow-cp2k/).
 
 ## Running tests
 

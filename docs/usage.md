@@ -8,8 +8,12 @@ API, whose `httk_cp2k_*` functions call the same code through the
 ## Install
 
 ```console
-python -m pip install "httk-workflow-cp2k[atomistic]"
+python -m pip install "httk-workflow-cp2k[atomistic] @ git+https://github.com/httk/httk-workflow-cp2k"
 ```
+
+*httk-workflow-cp2k* is not on PyPI yet, so it is installed from its GitHub
+repository; the `httk2` metapackage has no extra for it (its only code
+extra is `httk2[vasp]`).
 
 The distribution depends on *httk-core* and *httk-workflow*. Installing it
 registers the `cp2k` code through the `httk.registry.codes.cp2k` registration
@@ -121,6 +125,7 @@ potential files by name. Install it with `httk plugin install` of the
 repository, or use it directly with `httk job new DIR`:
 
 ```console
+httk plugin install git+https://github.com/httk/httk-workflow-cp2k
 httk workspace set -w WORKSPACE cp2k.command=cp2k.psmp
 httk job new --install cp2k.energy --input structure=POSCAR --parameter 'kpoints=[4, 4, 4]'
 httk run
@@ -134,12 +139,17 @@ Its parameters are `basis` (default `DZVP-MOLOPT-SR-GTH`), `potential` (default
 data directory) say how to run CP2K and where the `BASIS_MOLOPT` and
 `GTH_POTENTIALS` files are.
 
+A step whose manager was lost, for example one drained at the end of an
+allocation, is restarted: the package declares `[workflow.retry_policy]` with
+`retry_on = ["owner_lost"]` and at most three attempts per activation.
+
 ## Collecting
 
 {py:func}`~httk.codes.cp2k.collect.read_total_energy` reads the converged total
 energy from a CP2K output file as a {py:class}`httk.core.DataRecord` of the
 property `https://schemas.httk.org/defs/v0.1/properties/core/total_energy` in
-eV. An output without a converged energy is refused.
+eV. An output without a converged energy, or one that never reached
+`PROGRAM ENDED AT`, is refused.
 
 The packaged workflow's `collect.py` hook shows how a workflow locates the file
 with `record.result_file` and returns the role mapping; to collect more outputs,
