@@ -12,8 +12,7 @@ python -m pip install "httk-workflow-cp2k[atomistic] @ git+https://github.com/ht
 ```
 
 *httk-workflow-cp2k* is not on PyPI yet, so it is installed from its GitHub
-repository; the `httk2` metapackage has no extra for it (its only code
-extra is `httk2[vasp]`).
+repository; the `httk2` metapackage has no extra for it.
 
 The distribution depends on *httk-core* and *httk-workflow*. Installing it
 registers the `cp2k` code through the `httk.registry.codes.cp2k` registration

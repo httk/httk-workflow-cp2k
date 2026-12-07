@@ -24,8 +24,7 @@ python -m pip install "httk-workflow-cp2k[atomistic] @ git+https://github.com/ht
 ```
 
 *httk-workflow-cp2k* is not on PyPI yet, so it is installed from its GitHub
-repository; the `httk2` metapackage has no extra for it (its only code
-extra is `httk2[vasp]`).
+repository; the `httk2` metapackage has no extra for it.
 
 The `atomistic` extra (*httk-atomistic*) is needed only to write inputs from
 structures.
