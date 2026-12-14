@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from conftest import REPO_ROOT, SILICON_POSCAR, cp2k_command, cp2k_data_dir, requires_cp2k
+from httk import store
 from httk.codes.cp2k import parse_cp2k_output
 
 pytestmark = [requires_cp2k, pytest.mark.slow]
@@ -37,8 +38,6 @@ def installed_plugin(tmp_path_factory: pytest.TempPathFactory) -> Iterator[None]
 def test_cp2k_energy_runs_cp2k_and_collects_the_total_energy(
     tmp_path: Path, installed_plugin: None, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    pytest.importorskip("httk.atomistic")
-    store = pytest.importorskip("httk.store")
     from httk.core import DataRecord, Run
     from httk.core.cli import CLIContext
     from httk.workflow import TaskManager, Workspace

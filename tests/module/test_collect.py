@@ -9,11 +9,11 @@ import pytest
 from httk.core import DataRecord
 from httk.workflow.collecting import JobRecord
 
-from conftest import DATA, SILICON_ENERGY_HA
+from conftest import DATA, REPO_ROOT, SILICON_ENERGY_HA
 from httk.codes.cp2k import HA_TO_EV
 from httk.codes.cp2k.collect import read_total_energy
 
-HOOK = Path(__file__).parent.parent / "workflows" / "cp2k-energy" / "collect.py"
+HOOK = REPO_ROOT / "workflows" / "cp2k-energy" / "collect.py"
 JOB_ID = "12345678-1234-4234-8234-123456789abc"
 
 

@@ -14,12 +14,13 @@ from pathlib import Path
 
 import pytest
 
+import httk.codes.cp2k
 from conftest import DATA, SILICON_POSCAR
 
 
 def _bridge(cwd: Path, *arguments: str) -> "subprocess.CompletedProcess[str]":
     environment = {name: value for name, value in os.environ.items() if not name.startswith("HTTK_WORKFLOW_")}
-    environment["PYTHONPATH"] = str(Path(__file__).parents[1] / "src")
+    environment["PYTHONPATH"] = str(Path(httk.codes.cp2k.__file__).resolve().parents[3])
     return subprocess.run(
         [sys.executable, "-m", "httk.workflow._shell_bridge", *arguments],
         cwd=cwd,
@@ -52,7 +53,6 @@ def test_diagnose_prints_codes_and_json(tmp_path: Path) -> None:
 
 
 def test_write_input_then_run_with_a_replayed_cp2k(tmp_path: Path) -> None:
-    pytest.importorskip("httk.atomistic")
     (tmp_path / "POSCAR").write_text(SILICON_POSCAR, encoding="utf-8")
     options = {"structure": "POSCAR", "cutoff_ry": 100, "kpoints": [2, 2, 2], "potential": {"Si": "GTH-PBE-q4"}}
     (tmp_path / "options.json").write_text(json.dumps(options), encoding="utf-8")
@@ -75,7 +75,7 @@ def test_the_bash_api_forwards_to_the_bridge(tmp_path: Path) -> None:
         f'test "$HTTK_CP2K_BASH_API_VERSION" = 1 && httk_cp2k_energy --output "{DATA / "si.out"}" --unit ha'
     )
     environment = {name: value for name, value in os.environ.items() if not name.startswith("HTTK_WORKFLOW_")}
-    environment["PYTHONPATH"] = str(Path(__file__).parents[1] / "src")
+    environment["PYTHONPATH"] = str(Path(httk.codes.cp2k.__file__).resolve().parents[3])
     environment["HTTK_WORKFLOW_PYTHON"] = sys.executable
     result = subprocess.run(
         ["bash", "-c", script], cwd=tmp_path, env=environment, text=True, capture_output=True, check=False

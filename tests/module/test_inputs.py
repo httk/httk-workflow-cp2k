@@ -9,8 +9,6 @@ import pytest
 from conftest import SILICON_ENERGY_HA, SILICON_POSCAR, cp2k_command, requires_cp2k
 from httk.codes.cp2k import parse_cp2k_output, write_cp2k_input
 
-pytest.importorskip("httk.atomistic")
-
 
 def _write(tmp_path: Path, **extra: object) -> str:
     (tmp_path / "POSCAR").write_text(SILICON_POSCAR, encoding="utf-8")
